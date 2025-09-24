@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three.js简单测试</title>
+    <style>
+        body { margin: 0; background: #000; color: #fff; font-family: Arial, sans-serif; }
+        #container { width: 100vw; height: 100vh; }
+        #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.7); padding: 10px; }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <div id="info">
+        <h3>Three.js测试</h3>
+        <p>状态: <span id="status">加载中...</span></p>
+        <p>Three.js: <span id="threejs-status">检查中...</span></p>
+        <p>WebGL: <span id="webgl-status">检查中...</span></p>
+        <p>场景: <span id="scene-status">未创建</span></p>
+    </div>
+
+    <!-- Three.js库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        let scene, camera, renderer;
+        let testSun;
+
+        function updateStatus() {
+            document.getElementById('threejs-status').textContent =
+                typeof THREE !== 'undefined' ? '可用 ✓' : '不可用 ✗';
+            document.getElementById('status').textContent = '运行中';
+            if (scene) {
+                document.getElementById('scene-status').textContent = '已创建 ✓';
+            }
+        }
+
+        function testWebGL() {
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                document.getElementById('webgl-status').textContent = gl ? '支持 ✓' : '不支持 ✗';
+                return gl;
+            } catch (e) {
+                document.getElementById('webgl-status').textContent = '错误 ✗';
+                return false;
+            }
+        }
+
+        function init() {
+            console.log('开始初始化测试场景...');
+
+            // 创建场景
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 1);
+
+            document.getElementById('container').appendChild(renderer.domElement);
+            camera.position.z = 5;
+
+            console.log('创建测试太阳...');
+            // 创建测试太阳
+            const geometry = new THREE.SphereGeometry(1, 32, 32);
+            const material = new THREE.MeshBasicMaterial({ color: 0xFFAA00 });
+            testSun = new THREE.Mesh(geometry, material);
+            scene.add(testSun);
+
+            console.log('测试太阳创建完成');
+            updateStatus();
+
+            // 开始动画
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (testSun) {
+                testSun.rotation.y += 0.01;
+            }
+
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            console.log('页面加载完成');
+            testWebGL();
+
+            setTimeout(() => {
+                if (typeof THREE !== 'undefined') {
+                    init();
+                } else {
+                    document.getElementById('status').textContent = 'Three.js加载失败';
+                    console.error('Three.js未加载');
+                }
+            }, 1000);
+
+            setInterval(updateStatus, 1000);
+        });
+    </script>
+</body>
+</html>

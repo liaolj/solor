@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太阳系3D动画测试</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+        .success { background: #0a3; }
+        .error { background: #a30; }
+        .info { background: #036; }
+    </style>
+</head>
+<body>
+    <h1>太阳系3D动画系统测试</h1>
+
+    <div class="test-section info">
+        <h3>系统信息</h3>
+        <p>浏览器: <span id="browser"></span></p>
+        <p>WebGL支持: <span id="webgl"></span></p>
+        <p>Three.js版本: <span id="threejs"></span></p>
+        <p>屏幕分辨率: <span id="screen"></span></p>
+    </div>
+
+    <div class="test-section">
+        <h3>功能测试</h3>
+        <button onclick="testWebGL()">测试WebGL支持</button>
+        <button onclick="testThreeJS()">测试Three.js加载</button>
+        <button onclick="testSolarSystem()">启动太阳系动画</button>
+        <div id="test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>性能测试</h3>
+        <button onclick="runPerformanceTest()">运行性能测试</button>
+        <div id="performance-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>完整太阳系动画</h3>
+        <p><a href="solar_system.html" target="_blank">点击这里打开完整的太阳系3D动画</a></p>
+    </div>
+
+    <!-- Three.js库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // 浏览器检测
+        document.getElementById('browser').textContent = navigator.userAgent;
+        document.getElementById('screen').textContent = screen.width + 'x' + screen.height;
+
+        // WebGL检测
+        function testWebGL() {
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            const result = document.getElementById('test-results');
+            result.innerHTML += '<div class="' + (gl ? 'success' : 'error') + '">WebGL支持: ' + (gl ? '✓ 支持' : '✗ 不支持') + '</div>';
+            document.getElementById('webgl').textContent = gl ? '支持' : '不支持';
+        }
+
+        // Three.js加载测试
+        function testThreeJS() {
+            if (typeof THREE !== 'undefined') {
+                document.getElementById('threejs').textContent = THREE.REVISION || 'r128';
+                document.getElementById('test-results').innerHTML += '<div class="success">Three.js加载: ✓ 成功</div>';
+            } else {
+                document.getElementById('test-results').innerHTML += '<div class="error">Three.js加载: ✗ 失败 - 请检查网络连接或刷新页面</div>';
+            }
+        }
+
+        // 太阳系启动测试
+        function testSolarSystem() {
+            const startTime = performance.now();
+            try {
+                // 简单的场景创建测试
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, 800/600, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ antialias: true });
+                renderer.setSize(800, 600);
+
+                const geometry = new THREE.SphereGeometry(1, 32, 32);
+                const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+                const sphere = new THREE.Mesh(geometry, material);
+                scene.add(sphere);
+
+                camera.position.z = 5;
+                renderer.render(scene, camera);
+
+                const endTime = performance.now();
+                document.getElementById('test-results').innerHTML += '<div class="success">太阳系初始化: ✓ 成功 (' + (endTime - startTime).toFixed(2) + 'ms)</div>';
+            } catch (error) {
+                document.getElementById('test-results').innerHTML += '<div class="error">太阳系初始化: ✗ 失败 - ' + error.message + '</div>';
+            }
+        }
+
+        // 性能测试
+        function runPerformanceTest() {
+            const results = document.getElementById('performance-results');
+            results.innerHTML = '<div>运行性能测试...</div>';
+
+            const startTime = performance.now();
+
+            // 创建简单的性能测试场景
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, 800/600, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(800, 600);
+
+            // 创建多个对象进行性能测试
+            for (let i = 0; i < 100; i++) {
+                const geometry = new THREE.SphereGeometry(0.1, 16, 16);
+                const material = new THREE.MeshBasicMaterial({ color: Math.random() * 0xffffff });
+                const sphere = new THREE.Mesh(geometry, material);
+                sphere.position.set(
+                    (Math.random() - 0.5) * 10,
+                    (Math.random() - 0.5) * 10,
+                    (Math.random() - 0.5) * 10
+                );
+                scene.add(sphere);
+            }
+
+            camera.position.z = 15;
+
+            // 运行动画测试
+            let frameCount = 0;
+            const maxFrames = 60;
+            const animate = function() {
+                if (frameCount >= maxFrames) {
+                    const endTime = performance.now();
+                    const totalTime = endTime - startTime;
+                    const fps = (frameCount / totalTime) * 1000;
+                    results.innerHTML = '<div>性能测试完成!</div>' +
+                        '<div>总时间: ' + totalTime.toFixed(2) + 'ms</div>' +
+                        '<div>平均帧率: ' + fps.toFixed(2) + ' FPS</div>' +
+                        '<div>渲染对象: 100个球体</div>';
+                    return;
+                }
+
+                frameCount++;
+                requestAnimationFrame(animate);
+                renderer.render(scene, camera);
+            };
+
+            animate();
+        }
+
+        // 页面加载时运行基础测试
+        window.addEventListener('load', () => {
+            testWebGL();
+            testThreeJS();
+        });
+    </script>
+</body>
+</html>

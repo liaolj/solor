@@ -1,0 +1,16 @@
+{
+  "name": "threee",
+  "version": "1.0.0",
+  "description": "一个基于HTML5 + CSS3 + JavaScript + Three.js开发的太阳系9大行星运转3D动画系统，支持完整的卫星系统、轨迹显示和自适应性能优化。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.55.1"
+  }
+}

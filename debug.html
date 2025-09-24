@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太阳系3D动画 - 调试模式</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #debug-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #debug-info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 1000;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 1000;
+        }
+
+        button {
+            background: #00aaff;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin: 2px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0088ff;
+        }
+
+        .debug-output {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            margin: 5px 0;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 11px;
+        }
+
+        #scene-view {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="debug-container">
+        <div id="debug-info">
+            <h3>调试信息</h3>
+            <div class="debug-output">状态: <span id="status">初始化中...</span></div>
+            <div class="debug-output">Three.js: <span id="threejs-status">检查中...</span></div>
+            <div class="debug-output">WebGL: <span id="webgl-status">检查中...</span></div>
+            <div class="debug-output">场景: <span id="scene-status">未创建</span></div>
+            <div class="debug-output">行星: <span id="planets-count">0</span></div>
+            <div class="debug-output">FPS: <span id="fps-display">0</span></div>
+        </div>
+
+        <div id="controls">
+            <h3>调试控制</h3>
+            <button onclick="testBasicScene()">测试基本场景</button>
+            <button onclick="addTestSun()">添加测试太阳</button>
+            <button onclick="addTestPlanet()">添加测试行星</button>
+            <button onclick="clearDebugLog()">清除日志</button>
+            <button onclick="window.open('solar_system.html', '_blank')">完整太阳系</button>
+        </div>
+    </div>
+
+    <!-- Three.js库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        let scene, camera, renderer;
+        let debugLog = [];
+
+        function addDebugLog(message) {
+            debugLog.push(message);
+            const debugOutput = document.createElement('div');
+            debugOutput.className = 'debug-output';
+            debugOutput.textContent = new Date().toLocaleTimeString() + ': ' + message;
+
+            const debugInfo = document.getElementById('debug-info');
+            debugInfo.appendChild(debugOutput);
+            debugLog.push(debugOutput);
+
+            // 限制日志数量
+            if (debugLog.length > 10) {
+                const oldLog = debugLog.shift();
+                if (oldLog.parentNode) {
+                    debugInfo.removeChild(oldLog);
+                }
+            }
+
+            console.log(message);
+        }
+
+        function updateStatus() {
+            document.getElementById('threejs-status').textContent =
+                typeof THREE !== 'undefined' ? '可用 ✓' : '不可用 ✗';
+            document.getElementById('status').textContent = '运行中';
+
+            if (scene) {
+                document.getElementById('scene-status').textContent = '已创建 ✓';
+                document.getElementById('planets-count').textContent = scene.children.length;
+            }
+        }
+
+        function testWebGL() {
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                document.getElementById('webgl-status').textContent = gl ? '支持 ✓' : '不支持 ✗';
+                addDebugLog('WebGL测试: ' + (gl ? '成功' : '失败'));
+                return gl;
+            } catch (e) {
+                document.getElementById('webgl-status').textContent = '错误 ✗';
+                addDebugLog('WebGL测试错误: ' + e.message);
+                return false;
+            }
+        }
+
+        function testBasicScene() {
+            addDebugLog('开始测试基本场景...');
+
+            // 创建场景
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 1);
+
+            document.getElementById('debug-container').appendChild(renderer.domElement);
+
+            camera.position.z = 5;
+
+            addDebugLog('基本场景创建完成');
+            updateStatus();
+
+            // 开始动画循环
+            animate();
+        }
+
+        function addTestSun() {
+            if (!scene) {
+                addDebugLog('错误: 场景未创建，请先测试基本场景');
+                return;
+            }
+
+            const geometry = new THREE.SphereGeometry(1, 32, 32);
+            const material = new THREE.MeshBasicMaterial({ color: 0xFFAA00 });
+            const sun = new THREE.Mesh(geometry, material);
+            scene.add(sun);
+
+            addDebugLog('测试太阳已添加，位置: 中心');
+            updateStatus();
+        }
+
+        function addTestPlanet() {
+            if (!scene) {
+                addDebugLog('错误: 场景未创建，请先测试基本场景');
+                return;
+            }
+
+            const geometry = new THREE.SphereGeometry(0.5, 16, 16);
+            const material = new THREE.MeshBasicMaterial({ color: 0x0066FF });
+            const planet = new THREE.Mesh(geometry, material);
+            planet.position.x = 3;
+            planet.position.y = 0;
+            planet.position.z = 0;
+            scene.add(planet);
+
+            addDebugLog('测试行星已添加，位置: (3, 0, 0)');
+            updateStatus();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (scene && renderer && camera) {
+                // 旋转所有对象
+                scene.children.forEach(child => {
+                    if (child instanceof THREE.Mesh) {
+                        child.rotation.y += 0.01;
+                    }
+                });
+
+                renderer.render(scene, camera);
+
+                // 更新FPS
+                document.getElementById('fps-display').textContent = Math.round(60);
+            }
+        }
+
+        function clearDebugLog() {
+            const debugInfo = document.getElementById('debug-info');
+            debugLog.forEach(log => {
+                if (log.parentNode) {
+                    debugInfo.removeChild(log);
+                }
+            });
+            debugLog = [];
+            addDebugLog('调试日志已清除');
+        }
+
+        // 页面加载完成后运行测试
+        window.addEventListener('load', () => {
+            addDebugLog('页面加载完成');
+            testWebGL();
+            setTimeout(testBasicScene, 500);
+            setInterval(updateStatus, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太阳系3D动画演示</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #001122, #000000);
+            color: #fff;
+            font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00aaff, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .demo-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #00aaff, #0088ff);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 170, 255, 0.3);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 170, 255, 0.5);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 1200px;
+        }
+
+        .feature {
+            background: rgba(0, 20, 40, 0.8);
+            border: 1px solid #00aaff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature h3 {
+            color: #00aaff;
+            margin-bottom: 15px;
+        }
+
+        .feature p {
+            line-height: 1.5;
+        }
+
+        .controls-preview {
+            background: rgba(0, 20, 40, 0.8);
+            border: 1px solid #00aaff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+            max-width: 600px;
+        }
+
+        .controls-preview h3 {
+            color: #00aaff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .control-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .control-demo button {
+            background: linear-gradient(45deg, #00aaff, #0088ff);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .control-demo select, .control-demo input {
+            background: rgba(0, 40, 80, 0.8);
+            border: 1px solid #00aaff;
+            color: white;
+            padding: 5px;
+            border-radius: 3px;
+        }
+
+        .planet-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px;
+        }
+
+        .planet-card {
+            background: rgba(0, 20, 40, 0.8);
+            border: 1px solid #ffaa00;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .planet-card h4 {
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .planet-card p {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .planet-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🌟 太阳系3D动画系统 🌟</h1>
+        <p>探索宇宙的奇迹！一个基于Three.js开发的交互式太阳系3D动画，包含9大行星的精确轨道运行、视觉效果和详细信息展示。</p>
+        <a href="solar_system.html" class="demo-button" target="_blank">🚀 开始探索太阳系</a>
+    </div>
+
+    <div class="controls-preview">
+        <h3>🎮 控制功能预览</h3>
+        <div class="control-demo">
+            <button>播放速度</button>
+            <select>
+                <option>真实比例</option>
+                <option>教学比例</option>
+            </select>
+            <button>轨道显示</button>
+            <button>轨迹显示</button>
+            <button>行星标签</button>
+            <button>重置视角</button>
+        </div>
+        <p>🆕 新增功能：卫星系统、轨迹显示、性能优化、自适应质量</p>
+        <p>使用鼠标控制相机：拖拽旋转、滚轮缩放、右键平移</p>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <h3>🌍 九大行星</h3>
+            <p>包含水星、金星、地球、火星、木星、土星、天王星、海王星、冥王星的完整太阳系模型</p>
+        </div>
+        <div class="feature">
+            <h3>🛰️ 卫星系统</h3>
+            <p>包含月球、火星卫星、木星卫星、土星卫星等完整卫星系统，真实模拟卫星轨道</p>
+        </div>
+        <div class="feature">
+            <h3>🔄 精确轨道</h3>
+            <p>基于开普勒轨道方程的精确行星位置计算，支持椭圆轨道和真实运动周期</p>
+        </div>
+        <div class="feature">
+            <h3>📊 轨迹显示</h3>
+            <p>实时显示行星运行轨迹，支持轨迹长度调节和颜色区分</p>
+        </div>
+        <div class="feature">
+            <h3>✨ 视觉效果</h3>
+            <p>太阳光晕、耀斑、大气效果，土星光环系统，背景星空，动态光照和阴影</p>
+        </div>
+        <div class="feature">
+            <h3>📱 交互体验</h3>
+            <p>点击行星查看详细信息，支持速度调节、视角控制、响应式设计</p>
+        </div>
+        <div class="feature">
+            <h3>⚡ 高性能</h3>
+            <p>自适应质量控制、LOD系统、性能监控，支持60FPS高帧率</p>
+        </div>
+        <div class="feature">
+            <h3>🎓 教育功能</h3>
+            <p>真实比例和教学比例两种模式，包含完整的行星科学数据和描述</p>
+        </div>
+    </div>
+
+    <div class="planet-info">
+        <div class="planet-card" style="border-color: #888;">
+            <h4>水星</h4>
+            <p>距离太阳最近的行星，表面布满陨石坑</p>
+        </div>
+        <div class="planet-card" style="border-color: #ffaa00;">
+            <h4>金星</h4>
+            <p>太阳系最热的行星，有浓厚的大气层</p>
+        </div>
+        <div class="planet-card" style="border-color: #0066ff;">
+            <h4>地球</h4>
+            <p>我们居住的蓝色星球，唯一已知有生命</p>
+        </div>
+        <div class="planet-card" style="border-color: #ff4444;">
+            <h4>火星</h4>
+            <p>红色星球，有极冠和古老的河流痕迹</p>
+        </div>
+        <div class="planet-card" style="border-color: #ffaa44;">
+            <h4>木星</h4>
+            <p>太阳系最大行星，有大红斑风暴</p>
+        </div>
+        <div class="planet-card" style="border-color: #aaffaa;">
+            <h4>土星</h4>
+            <p>有壮观的光环系统，是最美丽的行星</p>
+        </div>
+        <div class="planet-card" style="border-color: #aaaaff;">
+            <h4>天王星</h4>
+            <p>侧躺旋转的冰巨星，有甲烷大气</p>
+        </div>
+        <div class="planet-card" style="border-color: #4444ff;">
+            <h4>海王星</h4>
+            <p>最远的行星，有超音速的风暴</p>
+        </div>
+        <div class="planet-card" style="border-color: #aa88aa;">
+            <h4>冥王星</h4>
+            <p>最远的矮行星，有冰冻的表面</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>太阳系3D动画系统 | 基于Three.js开发 | 支持现代浏览器</p>
+        <p>运行测试: <a href="test.html" target="_blank" style="color: #00aaff;">系统测试页面</a> |
+           完整文档: <a href="README.md" target="_blank" style="color: #00aaff;">技术文档</a> |
+           性能监控: <a href="performance.html" target="_blank" style="color: #00aaff;">性能分析</a> |
+           故障排除: <a href="troubleshoot.html" target="_blank" style="color: #00aaff;">问题解决</a></p>
+        <p>简单测试: <a href="simple_test.html" target="_blank" style="color: #ffaa00;">基本功能测试</a></p>
+        <p>调试模式: <a href="debug.html" target="_blank" style="color: #ffaa00;">调试页面</a></p>
+        <p>🆕 新版本特性：卫星系统、轨迹显示、太阳大气效果、自适应性能优化</p>
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.querySelectorAll('.demo-button, .control-demo button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'scale(1.05)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // 行星卡片悬停效果
+        document.querySelectorAll('.planet-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.boxShadow = '0 5px 15px rgba(255,255,255,0.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

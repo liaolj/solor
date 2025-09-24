@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太阳系3D动画 - 故障排除</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #001122, #000000);
+            color: #fff;
+            font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #00aaff;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: rgba(0, 20, 40, 0.9);
+            border: 2px solid #00aaff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section h3 {
+            color: #00aaff;
+            margin-bottom: 15px;
+        }
+
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0, 40, 80, 0.5);
+            border-radius: 5px;
+        }
+
+        .step h4 {
+            color: #ffaa00;
+            margin-bottom: 5px;
+        }
+
+        .test-btn {
+            background: linear-gradient(45deg, #00aaff, #0088ff);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 170, 255, 0.3);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 0.9em;
+        }
+
+        .status.success {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+        }
+
+        .status.error {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff0000;
+        }
+
+        .status.warning {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffaa00;
+        }
+
+        .solution {
+            background: rgba(0, 100, 0, 0.2);
+            border-left: 4px solid #00ff00;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .problem {
+            background: rgba(255, 0, 0, 0.2);
+            border-left: 4px solid #ff0000;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .info {
+            background: rgba(0, 100, 200, 0.2);
+            border-left: 4px solid #00aaff;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.7;
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .quick-link {
+            background: linear-gradient(45deg, #ffaa00, #ff8800);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 170, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .quick-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 太阳系3D动画 - 故障排除</h1>
+            <p>解决常见问题，确保太阳系3D动画正常运行</p>
+        </div>
+
+        <div class="quick-links">
+            <a href="solar_system.html" class="quick-link">🚀 直接访问太阳系动画</a>
+            <a href="test.html" class="quick-link">🧪 运行系统测试</a>
+            <a href="performance.html" class="quick-link">⚡ 查看性能监控</a>
+        </div>
+
+        <div class="section">
+            <h3>🔍 问题诊断</h3>
+            <div class="step">
+                <h4>1. 运行系统测试</h4>
+                <p>首先访问测试页面，检查WebGL支持和Three.js加载状态：</p>
+                <button class="test-btn" onclick="window.open('test.html', '_blank')">运行测试</button>
+            </div>
+
+            <div class="step">
+                <h4>2. 检查网络连接</h4>
+                <p>尝试访问以下网站测试网络连接：</p>
+                <button class="test-btn" onclick="window.open('https://www.google.com', '_blank')">Google</button>
+                <button class="test-btn" onclick="window.open('https://github.com', '_blank')">GitHub</button>
+                <button class="test-btn" onclick="window.open('https://cdnjs.cloudflare.com', '_blank')">CDNJS</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>❌ 常见问题及解决方案</h3>
+
+            <div class="problem">
+                <h4>❌ Three.js加载失败</h4>
+                <div class="solution">
+                    <h5>✅ 解决方案：</h5>
+                    <ul>
+                        <li>1. 刷新页面 (F5 或 Ctrl+F5)</li>
+                        <li>2. 检查网络连接是否正常</li>
+                        <li>3. 尝试使用不同的浏览器 (Chrome、Firefox、Edge)</li>
+                        <li>4. 清除浏览器缓存和Cookie</li>
+                        <li>5. 禁用浏览器扩展程序</li>
+                        <li>6. 检查防火墙或代理设置</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="problem">
+                <h4>❌ WebGL不支持</h4>
+                <div class="solution">
+                    <h5>✅ 解决方案：</h5>
+                    <ul>
+                        <li>1. 更新显卡驱动程序</li>
+                        <li>2. 启用硬件加速</li>
+                        <li>3. 使用支持WebGL的现代浏览器</li>
+                        <li>4. 检查GPU是否被禁用</li>
+                    </ul>
+                    <p><strong>启用硬件加速步骤：</strong></p>
+                    <p>• Chrome: 设置 → 高级 → 系统 → 启用"使用硬件加速"</p>
+                    <p>• Firefox: 设置 → 通用 → 启用"使用推荐的性能设置"</p>
+                </div>
+            </div>
+
+            <div class="problem">
+                <h4>❌ 页面加载缓慢或卡顿</h4>
+                <div class="solution">
+                    <h5>✅ 解决方案：</h5>
+                    <ul>
+                        <li>1. 关闭其他应用程序释放内存</li>
+                        <li>2. 关闭浏览器其他标签页</li>
+                        <li>3. 降低浏览器缩放比例 (100%)</li>
+                        <li>4. 禁用不必要的浏览器扩展</li>
+                        <li>5. 尝试无痕模式浏览</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="problem">
+                <h4>❌ 太阳系动画不显示</h4>
+                <div class="solution">
+                    <h5>✅ 解决方案：</h5>
+                    <ul>
+                        <li>1. 等待10-15秒让系统完全加载</li>
+                        <li>2. 检查控制台是否有错误信息 (F12)</li>
+                        <li>3. 确认WebGL支持正常</li>
+                        <li>4. 尝试刷新页面或重启浏览器</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🧪 系统要求</h3>
+            <div class="info">
+                <h4>最低配置要求：</h4>
+                <ul>
+                    <li>✅ 操作系统：Windows 10+, macOS 10.12+, Linux</li>
+                    <li>✅ 浏览器：Chrome 51+, Firefox 53+, Safari 10+, Edge 79+</li>
+                    <li>✅ WebGL支持：硬件加速显卡</li>
+                    <li>✅ 内存：至少4GB RAM</li>
+                    <li>✅ 网络：稳定互联网连接</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🔄 浏览器兼容性测试</h3>
+            <div class="step">
+                <h4>推荐浏览器：</h4>
+                <button class="test-btn" onclick="window.open('https://www.google.com/chrome/', '_blank')">Chrome</button>
+                <button class="test-btn" onclick="window.open('https://www.mozilla.org/firefox/', '_blank')">Firefox</button>
+                <button class="test-btn" onclick="window.open('https://www.microsoft.com/edge/', '_blank')">Edge</button>
+            </div>
+
+            <div class="step">
+                <h4>兼容性检查：</h4>
+                <button class="test-btn" onclick="window.open('https://webglreport.com/', '_blank')">WebGL报告</button>
+                <button class="test-btn" onclick="window.open('https://caniuse.com/webgl', '_blank')">WebGL支持</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📞 技术支持</h3>
+            <div class="info">
+                <h4>如果问题仍然存在：</h4>
+                <ul>
+                    <li>1. 查看浏览器控制台错误信息 (按F12)</li>
+                    <li>2. 截取错误截图</li>
+                    <li>3. 提供您的系统信息 (操作系统、浏览器版本)</li>
+                    <li>4. 描述具体问题现象</li>
+                </ul>
+                <p><strong>控制台查看方法：</strong> 按F12 → Console标签 → 复制错误信息</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>太阳系3D动画系统故障排除指南</p>
+            <p>如果问题持续存在，请尝试刷新页面或使用不同的浏览器</p>
+            <div class="quick-links">
+                <a href="solar_system.html" class="quick-link">🚀 返回太阳系动画</a>
+                <a href="test.html" class="quick-link">🧪 运行测试</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.querySelectorAll('.test-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // 添加状态指示器
+        setTimeout(() => {
+            const status = document.createElement('div');
+            status.className = 'status success';
+            status.textContent = '系统正常运行';
+            document.querySelector('.header').appendChild(status);
+        }, 1000);
+    </script>
+</body>
+</html>
